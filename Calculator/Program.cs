@@ -1,4 +1,6 @@
-﻿class Program
+﻿using System;
+
+class Program
 {
     static void Main()
     {
@@ -13,16 +15,21 @@
 
         Console.Write("Enter second number: ");
         double num2 = Convert.ToDouble(Console.ReadLine());
+
         try
         {
-            double result = op switch
-            {
-                '+' => calc.Add(num1, num2),
-                '-' => calc.Subtract(num1, num2),
-                '*' => calc.Multiply(num1, num2),
-                '/' => calc.Divide(num1, num2),
-                _ => throw new InvalidOperationException("Invalid operator.")
-            };
+            double result;
+
+            if (op == '+')
+                result = calc.Add(num1, num2);
+            else if (op == '-')
+                result = calc.Subtract(num1, num2);
+            else if (op == '*')
+                result = calc.Multiply(num1, num2);
+            else if (op == '/')
+                result = calc.Divide(num1, num2);
+            else
+                throw new InvalidOperationException("Invalid operator.");
 
             Console.WriteLine($"Result: {result}");
         }
